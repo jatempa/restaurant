@@ -1,0 +1,20 @@
+{
+  "name": "restaurant",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "postinstall": "node -e \"const fs=require('fs');const p='client/node_modules';if(!fs.existsSync(p))fs.mkdirSync(p,{recursive:true});['react','react-dom'].forEach(m=>{const t=p+'/'+m;try{fs.symlinkSync('../../node_modules/'+m,t);}catch(e){if(e.code!=='EEXIST')throw e;}});\"",
+    "dev": "concurrently \"npm run dev -w client\" \"npm run dev -w server\"",
+    "dev:client": "npm run dev -w client",
+    "dev:server": "npm run dev -w server",
+    "build": "npm run build -w client && npm run build -w server",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
